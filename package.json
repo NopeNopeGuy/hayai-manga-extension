@@ -1,0 +1,31 @@
+{
+  "name": "hayai-manga-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-browser MV3 extension (Chromium & Firefox Mobile) for Hayai Manga Translator.",
+  "license": "MIT",
+  "homepage": "https://hayai-mtl.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NopeNopeGuy/hayai-manga-translator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NopeNopeGuy/hayai-manga-translator/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:chromium": "node scripts/build.mjs --target=chromium",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "pack": "node scripts/build.mjs --pack",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hayai Manga Translator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-48.png" alt="Hayai" class="brand-icon" />
+          <div>
+            <h1>Hayai</h1>
+            <div class="subtitle">Manga Translator</div>
+          </div>
+        </div>
+        <button id="creditsBadge" class="credits-badge" type="button" title="Refresh credits">
+          <span id="creditsText">—</span>
+        </button>
+      </header>
+
+      <div id="statusBanner" class="banner hidden" role="status"></div>
+
+      <!-- Active Tab Controls -->
+      <section class="card" id="pageCard">
+        <div class="card-row">
+          <div>
+            <div class="card-title" id="pageCountTitle">Scanning page…</div>
+            <div class="muted small" id="seriesHintText">Series: default</div>
+          </div>
+          <button id="rescanBtn" class="btn ghost small-btn" type="button">Rescan</button>
+        </div>
+
+        <div id="progressWrap" class="progress-wrap hidden">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="muted small" id="progressMessage">Starting…</div>
+        </div>
+
+        <button id="translateAllBtn" class="btn primary full" type="button">
+          Translate Page
+        </button>
+        <button id="cancelBtn" class="btn danger full hidden" type="button">
+          Cancel Translation
+        </button>
+
+        <div class="btn-row">
+          <button id="toggleOriginalBtn" class="btn" type="button">Original / TL</button>
+          <button id="resetPageBtn" class="btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <!-- Translation Settings -->
+      <section class="card">
+        <div class="grid-2">
+          <label class="field">
+            <span>From</span>
+            <select id="sourceLangSelect"></select>
+          </label>
+          <label class="field">
+            <span>To</span>
+            <select id="targetLangSelect"></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Model</span>
+          <select id="modelSelect"></select>
+        </label>
+
+        <div id="nsfwWarning" class="warning hidden">
+          Closed upstream model selected — NSFW pages may be rejected upstream while still consuming credits.
+          Switch to DeepSeek or GLM for NSFW sites.
+        </div>
+
+        <label class="toggle-row">
+          <span>Floating button on manga sites</span>
+          <input id="autoFabToggle" type="checkbox" />
+        </label>
+      </section>
+
+      <!-- Auth Card -->
+      <section class="card" id="authSignedOutCard">
+        <div class="card-title">Sign in to Hayai</div>
+        <label class="field">
+          <span>Email</span>
+          <input id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" />
+        </label>
+        <div class="btn-row">
+          <button id="signInBtn" class="btn primary" type="button">Sign In</button>
+          <button id="signUpBtn" class="btn" type="button">Create Account</button>
+        </div>
+        <button id="syncWebAuthBtn" class="btn full" type="button">Sync from hayai-mtl.app</button>
+        <button id="guestBtn" class="btn ghost full" type="button">Continue as Guest</button>
+      </section>
+
+      <section class="card hidden" id="authSignedInCard">
+        <div class="card-row">
+          <div>
+            <div class="card-title" id="accountEmailText">Signed in</div>
+            <div class="muted small">Synced with hayai-mtl.app</div>
+          </div>
+          <button id="signOutBtn" class="btn ghost small-btn" type="button">Sign Out</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button id="openOptionsBtn" class="link-btn" type="button">Glossary & Settings</button>
+        <button id="openWebAppBtn" class="link-btn" type="button">Open Web App ↗</button>
+      </footer>
+    </main>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

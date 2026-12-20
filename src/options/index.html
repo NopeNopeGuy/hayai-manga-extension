@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hayai Extension Settings & Glossary</title>
+    <link rel="stylesheet" href="../popup/style.css" />
+    <style>
+      body {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 14px 40px;
+      }
+      .glossary-item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        background: #0d0f17;
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-48.png" alt="Hayai" class="brand-icon" />
+          <div>
+            <h1>Hayai Settings</h1>
+            <div class="subtitle">Universal detection & running glossaries</div>
+          </div>
+        </div>
+      </header>
+
+      <div id="statusBanner" class="banner hidden"></div>
+
+      <section class="card">
+        <div class="card-title">Image Detection & Upload</div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Min image size (px)</span>
+            <input id="minDimInput" type="number" min="100" max="1000" step="10" />
+          </label>
+          <label class="field">
+            <span>Max upload size (px)</span>
+            <input id="maxDimInput" type="number" min="720" max="4096" step="64" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Active series ID override (optional)</span>
+          <input id="seriesOverrideInput" type="text" placeholder="Leave blank to auto-detect from URL" />
+        </label>
+        <button id="saveSettingsBtn" class="btn primary" type="button">Save Settings</button>
+      </section>
+
+      <section class="card">
+        <div class="card-title">Running Glossaries</div>
+        <div class="muted small">
+          Terms are sent with every chapter so character names and terminology stay consistent across pages and chapters.
+        </div>
+        <label class="field">
+          <span>Series ID</span>
+          <input id="glossarySeriesInput" type="text" placeholder="e.g. nhentai.net:g:652408 or one-piece" />
+        </label>
+        <label class="field">
+          <span>Entries (one per line: source = target)</span>
+          <textarea id="glossaryEntriesInput" rows="6" placeholder="田中 = Tanaka&#10;先生 = Sensei"></textarea>
+        </label>
+        <button id="saveGlossaryBtn" class="btn primary" type="button">Save Glossary</button>
+
+        <div id="glossaryList" style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;"></div>
+      </section>
+    </main>
+    <script type="module" src="index.js"></script>
+  </body>
+</html>
