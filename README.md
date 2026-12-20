@@ -50,9 +50,19 @@ Chromium blocks one-click installation of `.zip` extensions outside the Chrome W
 
 ### Firefox Desktop & Firefox Mobile (Android)
 
-- **Signed `.xpi` (one-click install):** Open the `.xpi` release link in Firefox (without saving it first) to open Firefox's add-on installation prompt.
-- **Unsigned / Temporary add-on (Desktop):** Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `dist/firefox/manifest.json` (or the downloaded `.xpi`).
-- **Firefox Mobile development:** Use [`web-ext`](https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/) with `web-ext run -t firefox-android --source-dir dist/firefox`.
+- **Signed `.xpi` (one-click install on standard Firefox Release):** Open the `.xpi` release link in Firefox (without saving it first) to open Firefox's add-on installation prompt.
+- **Unsigned `.xpi` on Firefox Desktop:** Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select `dist/firefox/manifest.json` (or the downloaded `.xpi`).
+- **Unsigned `.xpi` on Firefox Mobile (Android):**
+  > **Why "This extension could not be verified" happens:** Standard Firefox Release on Android **always** enforces add-on signature checks even with the Debug menu enabled.
+  >
+  > To install an unsigned `.xpi` on Android:
+  > 1. Use **Firefox Nightly**, **Fennec (F-Droid)**, or **Iceraven** (standard Release ignores `xpinstall.signatures.required`).
+  > 2. Open **Settings → About Firefox** and tap the **Firefox logo 5 times** to enable the hidden **Debug menu**.
+  > 3. *(If still blocked)* Open `about:config`, search for **`xpinstall.signatures.required`**, and set it to **`false`**.
+  > 4. Download **`hayai-manga-extension-firefox.xpi`** to your phone.
+  > 5. Open **Settings → Install add-on from file** and select the downloaded `.xpi`.
+  >
+  > *(Alternatively, use [`web-ext`](https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/) via `web-ext run -t firefox-android --source-dir dist/firefox`, or sign the `.xpi` on [addons.mozilla.org](https://addons.mozilla.org/) so it installs in one tap on standard Firefox Release.)*
 
 ---
 
